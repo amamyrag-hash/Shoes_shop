@@ -2,8 +2,11 @@
 
 namespace App\Models;
 
+use App\Enums\OrderStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+
+use function Illuminate\Support\now;
 
 class Order extends Model
 {
@@ -14,12 +17,33 @@ class Order extends Model
 
     public function customer()
     {
-        $this->belongsTo(Customer::class);
+        return $this->belongsTo(Customer::class);
     }
 
     public function items()
     {
-        $this->hasMany(OrderItem::class);
+        return $this->hasMany(OrderItem::class);
     }
- 
+    
+
+    public function casts()
+    {
+        return[
+        'invoice_time'=>"datetime",
+        'status'=>OrderStatus::class
+        ];
+    }
+
+    public static function booted()
+    {
+        static::updating(function(Order $order){
+            if(
+                $order->isDirty("status")
+                && $order->getOriginal("status")===OrderStatus::Pending
+                && $order->status===OrderStatus::Invoiced
+            ){
+                $order->invoice_time = now();
+            }
+        });
+    }
 }
