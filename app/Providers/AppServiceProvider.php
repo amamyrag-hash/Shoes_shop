@@ -2,7 +2,12 @@
 
 namespace App\Providers;
 
+use App\Discount\DiscountPolicy;
+use App\Discount\FixedAmountDiscount;
+use App\Discount\PercentageDiscount;
+use App\Money\Money;
 use Illuminate\Support\ServiceProvider;
+use InvalidArgumentException;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -11,7 +16,23 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(DiscountPolicy::class , function():DiscountPolicy{
+            $driver = config('shoeshub.discount.driver');
+
+            return match($driver)
+            {
+                'percentage'=>new PercentageDiscount(config('shoeshub.discount.percenage.percent')),
+
+                'fixed'=>new FixedAmountDiscount(
+                    new Money(
+                        config('shoeshub.discount.fixed.amount'),
+                        config('shoeshub.discount.fixed.CURRENCY')
+                    ),
+                ),
+
+                default =>throw new InvalidArgumentException("Unknown discount driver [{$driver}]")
+            };
+        });
     }
 
     /**
