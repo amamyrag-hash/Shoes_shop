@@ -14,6 +14,6 @@ class Product extends Model
     protected $fillable = ['name' , 'sku', 'price', 'description', 'stock', 'image'];
 
     public function items() {
-        $this->belongsTo(OrderItem::class);
+        return $this->belongsTo(OrderItem::class);
     }
 }
