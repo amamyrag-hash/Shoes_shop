@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreProductRequest;
+use App\Http\Requests\UpdateProductRequest;
 use App\Http\Resources\ProductResource;
 use App\Models\product;
 use App\Models\Product as ModelsProduct;
@@ -27,9 +29,16 @@ class ProductController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreProductRequest $request)
     {
-        //
+        $product = Product::create($request->validated());
+
+        return response()->json(
+            ['product'=>new ProductResource($product)],
+            200,
+            [],
+            JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT
+        );
     }
 
     /**
@@ -37,15 +46,27 @@ class ProductController extends Controller
      */
     public function show(product $product)
     {
-        //
+        return response()->json(
+            ['product'=>new ProductResource($product)],
+             200,
+            [],
+            JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT
+        );
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, product $product)
+    public function update(UpdateProductRequest $request, product $product)
     {
-        //
+        $product->update($request->validated());
+        
+        return response()->json(
+            ['product'=>$product],
+            200,
+            [],
+            JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT
+        );
     }
 
     /**
@@ -53,6 +74,8 @@ class ProductController extends Controller
      */
     public function destroy(product $product)
     {
-        //
+        $product->delete();
+
+        return response()->noContent();
     }
 }
