@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\ProductResource;
 use App\Models\product;
 use App\Models\Product as ModelsProduct;
 use Illuminate\Http\Request;
@@ -16,7 +17,7 @@ class ProductController extends Controller
         $products = Product::paginate(10);
 
         return response()->json(
-            ['products'=>$products],
+            ['products'=>ProductResource::collection($products)],
             200,
             [],
             JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT
