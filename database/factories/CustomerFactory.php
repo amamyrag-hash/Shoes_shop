@@ -23,7 +23,8 @@ class CustomerFactory extends Factory
             'name'=>fake()->words(3,true),
             'email'=>fake()->unique()->safeEmail(),
             'password'=>fake()->password(),
-            'address'=>fake()->address()
+            'address'=>fake()->address(),
+            'phone' => fake()->unique()->phoneNumber()
         ];
     }
      public function whitoutContact()

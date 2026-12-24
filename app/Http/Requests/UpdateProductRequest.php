@@ -24,11 +24,12 @@ class UpdateProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-             'name' => ['required', 'string', 'max:100'],
+            'name' => ['required', 'string', 'max:100'],
             'sku' => ['required', 'string', 'max:50', Rule::unique('products,id')->ignore($this->route('product'))],
             'description' => ['nullable', 'string'],
             'price' => ['required', 'numeric', 'min:1', 'decimal:0,2', 'max:99999999.99'],
-            'stock' => ['nullable', 'integer', 'min:0', 'max:32767']
+            'stock' => ['nullable', 'integer', 'min:0', 'max:32767'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 
@@ -41,6 +42,11 @@ class UpdateProductRequest extends FormRequest
             'price.required' => 'قیمت الزامی است',
             'price.integer' => 'قیمت باید عدد صحیح باشد',
             'stock.integer' => 'تعدا باید عدد باشد',
+            'image.required' => 'تصویر محصول الزامی است.',
+            'image.image'    => 'فایل انتخاب‌شده باید تصویر باشد.',
+            'image.mimes'    => 'فرمت تصویر باید jpg، jpeg، png یا webp باشد.',
+            'image.max'      => 'حجم تصویر نباید بیشتر از ۲ مگابایت باشد.',
+            'image.uploaded' => 'آپلود تصویر ناموفق بود. دوباره تلاش کن.',
         ];
     }
 }
