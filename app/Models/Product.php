@@ -11,7 +11,7 @@ class Product extends Model
     /** @use HasFactory<\Database\Factories\ProductFactory> */
     use HasFactory , SoftDeletes;
 
-    protected $fillable = ['name' , 'sku', 'price', 'description', 'stock', 'image'];
+    protected $fillable = ['category_id','name' , 'sku', 'price', 'description', 'stock', 'image'];
 
     public function items() {
         return $this->belongsTo(OrderItem::class);

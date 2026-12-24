@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\OrderStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Query\Builder;
 
 use function Illuminate\Support\now;
 
@@ -45,5 +46,14 @@ class Order extends Model
                 $order->invoice_time = now();
             }
         });
+    }
+
+     public function scopevisibleTo(Builder $query , Customer $customer): Builder
+    {
+        if($this->isAdmin){
+            return $query;
+        }
+
+        return $query->where('customer_id' , $customer->id);
     }
 }

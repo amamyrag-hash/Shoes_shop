@@ -23,6 +23,7 @@ class StoreProductRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'category_id'=>['required', 'integer','exists:categories,id'],
             'name' => ['required', 'string', 'max:100'],
             'sku' => ['required', 'string', 'max:50', 'unique:products,sku'],
             'description' => ['nullable', 'string'],
@@ -35,6 +36,9 @@ class StoreProductRequest extends FormRequest
     public function message()
     {
         return [
+            'category_id.required' => 'انتخاب دسته‌بندی الزامی است.',
+            'category_id.integer'  => 'دسته‌بندی انتخاب‌شده معتبر نیست.',
+            'category_id.exists'   => 'این دسته‌بندی وجود ندارد.',
             'sku.unique' => 'این محصول قبلا ثبت شده است SKU',
             'sku.required' => 'الزامی است SKU وارد کردن',
             'name.required' => 'نام محصول الزامی است',
