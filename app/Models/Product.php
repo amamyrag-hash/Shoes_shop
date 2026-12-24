@@ -16,4 +16,9 @@ class Product extends Model
     public function items() {
         return $this->belongsTo(OrderItem::class);
     }
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
 }

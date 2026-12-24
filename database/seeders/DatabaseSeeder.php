@@ -21,5 +21,13 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        $this->call([
+            CustomerSeeder::class,
+            OrderItemSeeder::class,
+            CategorySeeder::class,
+            ProductSeeder::class,
+            OrderItemSeeder::class
+        ]);
     }
 }
