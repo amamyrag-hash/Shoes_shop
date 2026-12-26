@@ -7,9 +7,13 @@ use App\Discount\FixedAmountDiscount;
 use App\Discount\PercentageDiscount;
 use App\Models\Customer;
 use App\Money\Money;
+use Illuminate\Cache\RateLimiter;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use InvalidArgumentException;
+use Laravel\Mcp\Request;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -44,6 +48,13 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::define('access-admin-panel', function(Customer $customer){
             return $customer->isAdmin();
+        });
+
+          RateLimiter::for('login', function (Request $request) {
+            return Limit::perMinute(5)->by($request->input('email').'|'.$request->ip());
+        });
+        RateLimiter::for('api', function (Request $request) {
+            return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
     }
 }
