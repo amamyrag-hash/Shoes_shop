@@ -28,24 +28,19 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
 
     // Products
-    Route::apiResource('products', ProductController::class)
-        ->only(['index'])
+    Route::get('/products', [ProductController::class, 'index'])
         ->can('viewAny', Product::class);
 
-    Route::apiResource('products', ProductController::class)
-        ->only(['show'])
+    Route::get('/products/{product}', [ProductController::class, 'show'])
         ->can('view', 'product');
 
-    Route::apiResource('products', ProductController::class)
-        ->only(['store'])
+    Route::post('/products', [ProductController::class, 'store'])
         ->can('create', Product::class);
 
-    Route::apiResource('products', ProductController::class)
-        ->only(['update'])
+    Route::match(['put', 'patch'], '/products/{product}', [ProductController::class, 'update'])
         ->can('update', 'product');
 
-    Route::apiResource('products', ProductController::class)
-        ->only(['destroy'])
+    Route::delete('/products/{product}', [ProductController::class, 'destroy'])
         ->can('delete', 'product');
 
     // Orders
