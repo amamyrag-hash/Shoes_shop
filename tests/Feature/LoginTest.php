@@ -3,23 +3,23 @@
 use App\Models\Customer;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
+uses(RefreshDatabase::class);
+
 test('example', function () {
     $response = $this->get('/');
 
     $response->assertStatus(200);
 });
 
-uses(RefreshDatabase::class);
-
-it('returns 402 for login' , function(){
+it('returns 401 for fals password', function () {
     $customer = Customer::factory()->create([
-        'password'=>'123456',
+        'password' => 1254645,
     ]);
 
-    $response = $this->postJson('api/login',[
-        'email'=>$customer->email,
-        'password'=>'1234566'
+    $response = $this->postJson('api/login', [
+        'email' => $customer->email,
+        'password' => 'wtdyfkgjbln',
     ]);
 
-    return $response->assertStatus(401);
+    $response->assertStatus(401);
 });

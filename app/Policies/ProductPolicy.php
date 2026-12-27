@@ -12,7 +12,7 @@ class ProductPolicy
     /**
      * Determine whether the user can view any models.
      */
-    public function before(Customer $customer , Product $product)
+    public function before(Customer $customer , string $ability)
     {
         if($customer->isAdmin()){
             return true;

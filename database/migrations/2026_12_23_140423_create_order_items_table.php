@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('order_id')->constrained()->cascadeOnDelete();
             $table->foreignId('product_id')->constrained()->cascadeOnDelete();
             $table->smallInteger('quantity');
-            $table->decimal('unit_price');
+            $table->decimal('unit_price',10,2);
             $table->timestamps();
         });
     }

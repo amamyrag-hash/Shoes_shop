@@ -46,30 +46,27 @@ class AuthController extends Controller
     }
 
     public function register(RegisterRequest $request)
-    {
-        $customer = Customer::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => $request->password,
-            'role' => $request->role,
-        ]);
+{
+    $customer = Customer::create([
+        'name' => $request->validated('name'),
+        'email' => $request->validated('email'),
+        'password' => $request->validated('password'),
+        'phone' => $request->validated('phone'),
+        'address' => $request->validated('address'),
+        'role' => 'user',
+    ]);
 
-        $token = $customer->createToken('api-token')->plainTextToken;
+    $token = $customer->createToken('api-token')->plainTextToken;
 
-        return response()->json([
-            'success' => true,
-            'message' => 'ثبت نام موفق',
-            'data' => [
-                'customer' => [
-                    'id' => $customer->id,
-                    'name' => $customer->name,
-                    'email' => $customer->email,
-                ],
-                'token' => $token,
-            ],
-        ], 201);
-    }
-
+    return response()->json([
+        'success' => true,
+        'message' => 'ثبت نام موفق',
+        'data' => [
+            'customer' => $customer,
+            'token' => $token,
+        ],
+    ], 201);
+}
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();

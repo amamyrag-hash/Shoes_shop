@@ -2,8 +2,8 @@
 
 namespace App\Services;
 
+use App\Exceptions\InsufficientStockException; 
 use App\Exceptions\ProductNotFoundException;
-use App\Exeptons\InsufficientStockException;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Product;
@@ -56,7 +56,7 @@ class PlaceOrderService
                 $product->decrement('stock', $quantity);
             }
 
-            $order->update(['unit_price' => $total]);
+            $order->update([ 'total_amount' => $total,]);
 
             return $order;
         });

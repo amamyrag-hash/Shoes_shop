@@ -18,7 +18,7 @@ class OrderPolicy
             return true;
         }
 
-        return false;
+        return null;
     }
     public function viewAny(Customer $customer): bool
     {

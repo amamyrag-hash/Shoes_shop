@@ -9,6 +9,8 @@ class ProductNotFoundException extends RuntimeException
     public function __construct(
         public readonly int $productId
     ) {
-        parent::__construct("پیدا نشد {$productId}محصول با شناسه");
+        parent::__construct(
+            "محصول با شناسه {$productId} پیدا نشد."
+        );
     }
 }

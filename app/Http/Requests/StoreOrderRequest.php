@@ -24,7 +24,7 @@ class StoreOrderRequest extends FormRequest
     {
         return [
             'items'=>['required' , 'min:1', 'array'],
-            'items.*.product_id'=>['required' , 'integer', 'min:1','distinct' , 'exists:products,id'],
+            'items.*.product_id' => ['required','integer','min:1','distinct','exists:products,id'],
             'items.*.quantity'=>['required', 'integer' , 'min:1',]
         ];
     }

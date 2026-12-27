@@ -10,46 +10,95 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 // Public routes
-Route::post('/register', [AuthController::class, 'register']);
 
-Route::post('/login', [AuthController::class, 'login'])
-    ->middleware('throttle:login');
+Route::post('/register', [
+    AuthController::class,
+    'register'
+]);
+
+Route::post('/login', [
+    AuthController::class,
+    'login'
+])->middleware('throttle:login');
+
 
 // Authenticated routes
+
 Route::middleware('auth:sanctum')->group(function () {
 
-    // User
     Route::get('/user', function (Request $request) {
         return $request->user();
     });
 
-    Route::get('/me', [AuthController::class, 'me']);
+    Route::get('/me', [
+        AuthController::class,
+        'me'
+    ]);
 
-    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::post('/logout', [
+        AuthController::class,
+        'logout'
+    ]);
+
 
     // Products
-    Route::get('/products', [ProductController::class, 'index'])
-        ->can('viewAny', Product::class);
 
-    Route::get('/products/{product}', [ProductController::class, 'show'])
-        ->can('view', 'product');
+    Route::get('/products', [
+        ProductController::class,
+        'index'
+    ])->can('viewAny', Product::class);
 
-    Route::post('/products', [ProductController::class, 'store'])
-        ->can('create', Product::class);
+    Route::get('/products/{product}', [
+        ProductController::class,
+        'show'
+    ])->can('view', 'product');
 
-    Route::match(['put', 'patch'], '/products/{product}', [ProductController::class, 'update'])
-        ->can('update', 'product');
+    Route::post('/products', [
+        ProductController::class,
+        'store'
+    ])->can('create', Product::class);
 
-    Route::delete('/products/{product}', [ProductController::class, 'destroy'])
-        ->can('delete', 'product');
+    Route::put('/products/{product}', [
+        ProductController::class,
+        'update'
+    ])->can('update', 'product');
+
+    Route::patch('/products/{product}', [
+        ProductController::class,
+        'update'
+    ])->can('update', 'product');
+
+    Route::delete('/products/{product}', [
+        ProductController::class,
+        'destroy'
+    ])->can('delete', 'product');
+
 
     // Orders
-    Route::get('/orders', [OrderController::class, 'index'])
-        ->can('viewAny', Order::class);
 
-    Route::post('/orders', [OrderController::class, 'store'])
-        ->can('create', Order::class);
+    Route::get('/orders', [
+        OrderController::class,
+        'index'
+    ])->can('viewAny', Order::class);
 
-    Route::get('/orders/{order}', [OrderController::class, 'show'])
-        ->can('view', 'order');
+    Route::post('/orders', [
+        OrderController::class,
+        'store'
+    ])->can('create', Order::class);
+
+    Route::get('/orders/{order}', [
+        OrderController::class,
+        'show'
+    ])->can('view', 'order');
+
+    Route::put('/orders/{order}', [
+        OrderController::class,
+        'update'
+    ])->can('update', 'order');
+
+    Route::delete('/orders/{order}', [
+        OrderController::class,
+        'destroy'
+    ])->can('delete', 'order');
+
 });
