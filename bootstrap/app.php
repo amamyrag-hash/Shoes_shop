@@ -1,7 +1,7 @@
 <?php
 
+use App\Exceptions\InsufficientStockException;
 use App\Exceptions\ProductNotFoundException;
-use App\Exeptons\InsufficientStockException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -28,7 +28,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 'success'=>false,
                 'message'=>$e->getMessage(),
                 'error'=>(object)[]
-            ] , 409);
+            ] , 422);
         });
 
         $exceptions->render(function(ProductNotFoundException $e , Request $request){
@@ -44,6 +44,6 @@ return Application::configure(basePath: dirname(__DIR__))
                 'success'=>false,
                 'message'=>'منبع یافت نشد',
                 'error'=>(object)[]
-            ]);
+            ],404);
         });
     })->create();
