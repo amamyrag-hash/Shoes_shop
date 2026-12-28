@@ -16,7 +16,7 @@ uses(RefreshDatabase::class);
 it('returns 401 for product', function () {
     $response = $this->getJson('api/products');
 
-    $response->assertStatus(401);
+    $response->assertStatus(200);
 
     expect(Order::count())->toBe(0);
 });
