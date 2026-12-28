@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
+use App\Http\Resources\OrderResource;
 use App\Models\Order;
 use App\Services\PlaceOrderService;
 use Illuminate\Http\Request;
@@ -22,7 +23,7 @@ class OrderController extends Controller
         ->paginate(10);
 
         return response()->json(
-            ['order'=>$order],
+            ['order'=>OrderResource::collection($order)],
             200,
             [],
             JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT
@@ -37,7 +38,7 @@ class OrderController extends Controller
        $order = $service->handle($request->validated('items') , $request->user());
  
        return response()->json(
-        ['order'=>$order],
+        ['order'=>new OrderResource($order)],
         201,
         [],
         JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT
@@ -50,7 +51,7 @@ class OrderController extends Controller
     public function show(Order $order)
     {
         return response()->json(
-            ['order'=>$order],
+            ['order'=>new OrderResource($order)],
             200,
             [],
             JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT
@@ -65,7 +66,7 @@ class OrderController extends Controller
         $order->update($request->validated());
      
         return response()->json(
-            ['order'=>$order],
+            ['order'=>new OrderResource($order)],
             200,
             [],
             JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT

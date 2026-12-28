@@ -20,7 +20,8 @@ class ProductResource extends JsonResource
             'price'=>$this->price,
             'description'=>$this->description,
             'stock'=>$this->stock,
-            'image'=>$this->image
+            'image'=>$this->image,
+            'category'=>new CategoryResource($this->whenLoaded('category'))
         ];
     }
 }
