@@ -21,8 +21,17 @@ Route::post('/login', [
     'login'
 ])->middleware('throttle:login');
 
+ Route::get('/products/{product}', [
+        ProductController::class,
+        'show'
+    ])->can('view', 'product');
+
 
 // Authenticated routes
+Route::get('/products', [
+        ProductController::class,
+        'index'
+    ])->can('viewAny', Product::class);
 
 Route::middleware('auth:sanctum')->group(function () {
 
@@ -42,16 +51,6 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
     // Products
-
-    Route::get('/products', [
-        ProductController::class,
-        'index'
-    ])->can('viewAny', Product::class);
-
-    Route::get('/products/{product}', [
-        ProductController::class,
-        'show'
-    ])->can('view', 'product');
 
     Route::post('/products', [
         ProductController::class,
