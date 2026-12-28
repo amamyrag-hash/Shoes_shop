@@ -31,7 +31,7 @@ Route::post('/login', [
 Route::get('/products', [
         ProductController::class,
         'index'
-    ])->can('viewAny', Product::class);
+    ]);
 
 Route::middleware('auth:sanctum')->group(function () {
 
