@@ -85,10 +85,8 @@ Route::middleware('auth:sanctum')->group(function () {
         'store'
     ])->can('create', Order::class);
 
-    Route::get('/orders/{order}', [
-        OrderController::class,
-        'show'
-    ])->can('view', 'order');
+    Route::get('/orders/{order}', [OrderController::class,'show'])
+    ->can('view', 'order');
 
     Route::put('/orders/{order}', [
         OrderController::class,
