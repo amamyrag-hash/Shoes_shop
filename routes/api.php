@@ -3,6 +3,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
 use App\Models\Order;
 use App\Models\Product;
@@ -99,3 +100,12 @@ Route::middleware('auth:sanctum')->group(function () {
     ])->can('delete', 'order');
 
 });
+
+// پرداخت: کاربر لاگین‌کرده و فقط برای سفارش خودش
+Route::post('/orders/{order}/pay', [PaymentController::class, 'pay'])
+    ->middleware('auth:sanctum')
+    ->can('pay', 'order');
+
+// بازگشت از درگاه: بدون توکن
+Route::get('/payment/callback', [PaymentController::class, 'callback'])
+    ->name('payment.callback');

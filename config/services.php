@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'zarinpal'=>[
+        'merchant_id'=>env('ZARINPAL_MERCHANT_ID'),
+        'url'=>env('ZARINPAL_URL'),
+        'frontend'=>env('FRONTEND_URL')
+    ]
+
 ];

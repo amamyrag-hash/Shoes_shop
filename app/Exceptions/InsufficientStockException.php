@@ -12,8 +12,8 @@ class InsufficientStockException extends RuntimeException
         public readonly int $requested
     ) {
         parent::__construct(
-            "موجودی محصول {$product->name} کافی نیست. " .
-            "موجودی: {$product->stock}، تعداد درخواستی: {$requested}"
+            "Insufficient stock for product {$product->name}. " .
+            "Available stock: {$product->stock}, Requested quantity: {$requested}"
         );
     }
 }

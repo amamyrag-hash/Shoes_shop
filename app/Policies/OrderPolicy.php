@@ -84,4 +84,9 @@ class OrderPolicy
     {
         return false;
     }
+
+    public function pay(Customer $customer , Order $order):bool
+    {
+        return $customer->id == $order->customer_id;
+    }
 }
